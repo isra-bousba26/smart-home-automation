@@ -8,7 +8,7 @@ An IoT-based Smart Home Automation System developed using Arduino UNO, ESP8266, 
 
 This project presents the design and implementation of an intelligent home automation system based on Internet of Things (IoT) technologies. The system continuously monitors environmental conditions using multiple sensors and allows users to remotely monitor and manually control selected home devices through a mobile application.
 
-In addition to manual control, the system performs automatic actions based on sensor readings. A dedicated servo-driven retractable laundry drying rack automatically moves clothes indoors when rainfall is detected, protecting them from getting wet without requiring user intervention. The system also detects gas leaks, fire, motion, temperature, humidity, and ambient light conditions to enhance home safety and comfort.
+In addition to manual control, the system performs automatic actions based on sensor readings. A servo-driven laundry drying rack is moved from the mobile application, which also shows the rain level, so the user can bring clothes indoors when it rains. The system also detects gas leaks, fire, motion, temperature, and ambient light conditions to enhance home safety and comfort.
 
 ---
 
@@ -16,8 +16,9 @@ In addition to manual control, the system performs automatic actions based on se
 
 - Remote monitoring through a mobile application
 - Manual control of selected home devices
-- Automatic retractable laundry drying rack activated by rain detection
-- Temperature and humidity monitoring
+- Retractable laundry drying rack controlled from the mobile application
+- Rain level shown in the mobile application
+- Temperature monitoring
 - Gas leak detection
 - Flame detection
 - Motion detection
@@ -68,10 +69,10 @@ Users can monitor system information and manually control supported devices thro
 
 The system also performs automatic actions without user intervention. For example:
 
-- When rain is detected, the retractable laundry drying rack automatically moves indoors to protect clothes.
-- When a gas leak or fire is detected, audible alarms are activated and the emergency water pump can be triggered.
-- Indoor and outdoor lighting is automatically adjusted according to ambient light conditions.
-- Temperature and humidity measurements are continuously displayed on the LCD screen and transmitted to the mobile application.
+- When the temperature is above 30 °C or gas is detected, the fan starts.
+- When a gas leak or fire is detected, an audible alarm is activated. The water pump also starts when fire is detected.
+- A light switches on automatically when it gets dark.
+- Temperature and sensor states are continuously displayed on the LCD screen.
 
 ---
 
@@ -93,6 +94,8 @@ The system also performs automatic actions without user intervention. For exampl
 ## Academic Information
 
 Project Type: Bachelor's Capstone Project
+
+Team: 3 students, led by Isra Bousba
 
 Field: Telecommunications and Wireless Networks
 
