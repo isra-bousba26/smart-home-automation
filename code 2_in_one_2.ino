@@ -1,12 +1,12 @@
 #define BLYNK_TEMPLATE_ID "TMPL2EnFbL66t"
 #define BLYNK_TEMPLATE_NAME "control"
-#define BLYNK_AUTH_TOKEN "P2ph_y3LCQdKzw0wAyKweOzx6LeostCt"
+#define BLYNK_AUTH_TOKEN "YOUR_TOKEN"
 
 #include <ESP8266WiFi.h>
 #include <BlynkSimpleEsp8266.h>
 #include <Servo.h>
 
-char auth[] = BLYNK_AUTH_TOKEN, ssid[] = "mmm", pass[] = "mmmmmmmm";
+char auth[] = BLYNK_AUTH_TOKEN, ssid[] = "YOUR_WIFI", pass[] = "YOUR_PASSWORD";
 Servo win, gear;
 const int led = 14, rainPin = A0; 
 BlynkTimer timer;
