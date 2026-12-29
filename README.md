@@ -1,123 +1,87 @@
 # Smart Home Automation System
 
-An IoT-based Smart Home Automation System developed using Arduino UNO, ESP8266, environmental sensors, and servo motors as a Bachelor's Capstone Project in Telecommunications and Wireless Networks. The project combines real-time environmental monitoring, wireless communication, manual device control through a mobile application, and automated responses to improve home safety, convenience, and energy efficiency.
+A smart home model that reacts to fire, gas and heat by itself, and lets the user control a window, a laundry rack and a light from a phone. The goal is a home that is safer and easier to use, for example for older people.
 
----
+Bachelor's final project in Telecommunications, Badji Mokhtar University, Annaba (2026). Grade: 15.5/20.
 
-## Project Overview
+[![Watch the demo](https://img.youtube.com/vi/82-5VDjDhzA/hqdefault.jpg)](https://youtu.be/82-5VDjDhzA)
 
-This project presents the design and implementation of an intelligent home automation system based on Internet of Things (IoT) technologies. The system continuously monitors environmental conditions using multiple sensors and allows users to remotely monitor and manually control selected home devices through a mobile application.
+## What it does
 
-In addition to manual control, the system performs automatic actions based on sensor readings. A servo-driven laundry drying rack is moved from the mobile application, which also shows the rain level, so the user can bring clothes indoors when it rains. The system also detects gas leaks, fire, motion, temperature, and ambient light conditions to enhance home safety and comfort.
+| Situation | Reaction |
+|---|---|
+| Fire detected | Water pump and alarm start |
+| Gas detected | Fan and alarm start |
+| Temperature above 30 °C | Fan starts |
+| It gets dark | Light turns on |
+| Rain | Rain level is shown in the phone app |
+| Command from the phone | Window, laundry rack or light changes |
 
----
+The LCD screen shows the gas, fire, motion, temperature, fan and pump states.
 
-## Key Features
+## How it works
 
-- Remote monitoring through a mobile application
-- Manual control of selected home devices
-- Retractable laundry drying rack controlled from the mobile application
-- Rain level shown in the mobile application
-- Temperature monitoring
-- Gas leak detection
-- Flame detection
-- Motion detection
-- Automatic lighting control based on ambient light intensity
-- Real-time LCD system status display
-- Audible alarm notifications using buzzers
-- Automatic emergency water pump activation
-- Wireless communication using ESP8266
+The system has two boards that work separately:
 
----
+- **Arduino UNO:** reads the safety sensors and reacts without internet.
+- **ESP8266:** connects to Wi-Fi and to the Blynk phone app.
 
-## Hardware Components
+So the fire and gas reactions still work if the Wi-Fi is down.
 
-- Arduino UNO
-- ESP8266 Wi-Fi Module
-- DHT11 Temperature & Humidity Sensor
-- MQ-2 Gas Sensor
-- PIR Motion Sensor
-- Flame Sensor
-- Rain Sensor
-- Three LDR Sensors
-- Three Servo Motors
-- LCD 20×4 I2C Display
-- Relay Module
-- Water Pump
-- LEDs
-- Two Buzzers
+## Circuits
 
----
+**Arduino UNO**
 
-## Software & Technologies
+![Arduino circuit](circuits/arduino-uno.png)
 
-- Arduino IDE
-- Embedded C/C++
-- Internet of Things (IoT)
-- Embedded Systems
-- Wireless Communication
-- Sensor Integration
-- Mobile Application Integration
+The diagram shows the LCD in 4-bit mode. The code uses an I2C LCD (address `0x27`).
 
----
+**ESP8266**
 
-## System Operation
+![ESP8266 circuit](circuits/esp8266.png)
 
-The Arduino UNO continuously collects data from multiple environmental sensors and processes it according to predefined control logic.
+## Pins
 
-Users can monitor system information and manually control supported devices through a mobile application connected via the ESP8266 Wi-Fi module.
+| Arduino UNO | Pin | | ESP8266 | Pin |
+|---|---|---|---|---|
+| DHT11 (temperature) | 2 | | Window servo | GPIO 5 (D1) |
+| PIR (motion) | 3 | | Laundry rack servo | GPIO 4 (D2) |
+| Flame sensor | 4 | | Light | GPIO 14 (D5) |
+| Buzzer | 5 | | Rain sensor | A0 |
+| Fan relay | 6 | | | |
+| Pump relay | 7 | | | |
+| MQ-2 (gas) | 8 | | | |
+| Light | 9 | | | |
+| LDR (light level) | A0 | | | |
 
-The system also performs automatic actions without user intervention. For example:
+## Run it
 
-- When the temperature is above 30 °C or gas is detected, the fan starts.
-- When a gas leak or fire is detected, an audible alarm is activated. The water pump also starts when fire is detected.
-- A light switches on automatically when it gets dark.
-- Temperature and sensor states are continuously displayed on the LCD screen.
+1. Install the Arduino IDE and add ESP8266 board support.
+2. Install the libraries: `LiquidCrystal_I2C`, `DHT sensor library`, `Blynk`.
+3. Upload `arduino_uno/arduino_uno.ino` to the Arduino UNO.
+4. In Blynk, create a template with these virtual pins: `V1` window, `V2` laundry rack, `V3` rain level, `V5` light.
+5. In `esp8266/esp8266.ino`, set your own Blynk template ID, token, Wi-Fi name and password. Never publish them.
+6. Upload it to the ESP8266.
 
----
+## Files
 
-## Skills Demonstrated
+```
+arduino_uno/arduino_uno.ino   safety sensors, alarms, LCD
+esp8266/esp8266.ino           phone control and rain level
+circuits/                     circuit diagrams
+```
 
-- Internet of Things (IoT)
-- Embedded Systems Design
-- Arduino Programming
-- Wireless Communication
-- Sensor Integration
-- Automation Systems
-- Real-Time Monitoring
-- Mobile Application Integration
-- Problem Solving
-- System Design
+## Limits
 
----
+- It is a model, not a certified safety system.
+- The motion sensor is only shown on the screen. It does not start an alarm.
+- The laundry rack does not move by itself when it rains. The user moves it from the phone.
 
-## Academic Information
+## Next steps
 
-Project Type: Bachelor's Capstone Project
+- Move the laundry rack automatically when it rains
+- Send a phone notification when fire or gas is detected
 
-Team: 3 students, led by Isra Bousba
+## Team
 
-Field: Telecommunications and Wireless Networks
-
-Final Project Grade: 15.5 / 20
-
----
-
-## Future Improvements
-
-- Cloud data storage
-- AI-based predictive maintenance
-- Voice assistant integration
-- Energy consumption optimization
-- Advanced data analytics dashboard
----
-
-## 🎥 Project Demonstration
-
-Watch the complete project demonstration on YouTube:
-
-▶️ https://youtu.be/82-5VDjDhzA
-
-Or click the thumbnail below:
-
-[![Watch the Demo](https://img.youtube.com/vi/82-5VDjDhzA/maxresdefault.jpg)](https://youtu.be/82-5VDjDhzA)
+Team of 3 students, led by Isra Bousba (wiring, assembly and help with the code).
